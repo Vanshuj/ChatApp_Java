@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Chat — Professional Real-Time Communication</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============================ SCREEN 1: AUTH (Login / Register) ============================ -->
+  <div id="auth-screen" class="auth-wrapper">
+    <!-- Login Card -->
+    <div id="login-card" class="auth-card shadow">
+      <div class="card-logo">
+        <i class="fa-solid fa-terminal"></i>
+      </div>
+      <h2>Java Chat</h2>
+      <p class="subtitle text-muted">Professional real-time communication</p>
+
+      <div id="auth-error-login" class="alert alert-danger d-none" role="alert"></div>
+
+      <form id="login-form">
+        <div class="mb-3 input-group-custom">
+          <label class="form-label-custom">USERNAME</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user input-icon"></i>
+            <input type="text" id="login-username" placeholder="alex_johnson" required autocomplete="username">
+          </div>
+        </div>
+        <div class="mb-3 input-group-custom">
+          <label class="form-label-custom">PASSWORD</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock input-icon"></i>
+            <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="remember-me">
+            <label class="form-check-label text-muted small" for="remember-me">Remember me</label>
+          </div>
+          <a href="#" class="forgot-link small">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom w-100">Login</button>
+      </form>
+
+      <div class="auth-footer mt-4">
+        <span class="text-muted">Don't have an account?</span> <a href="#" id="goto-register">Create an account</a>
+      </div>
+    </div>
+
+    <!-- Register Card -->
+    <div id="register-card" class="auth-card shadow d-none">
+      <div class="card-logo logo-register">
+        <i class="fa-regular fa-comment-dots"></i>
+      </div>
+      <h2>Java Chat</h2>
+      <p class="subtitle text-muted">Professional communication, simplified.</p>
+
+      <div id="auth-error-register" class="alert alert-danger d-none" role="alert"></div>
+
+      <form id="register-form">
+        <div class="mb-3 input-group-custom">
+          <label class="form-label-custom">FULL NAME</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user input-icon"></i>
+            <input type="text" id="register-fullname" placeholder="John Doe">
+          </div>
+        </div>
+        <div class="mb-3 input-group-custom">
+          <label class="form-label-custom">USERNAME</label>
+          <div class="input-wrapper">
+            <span class="input-prefix">@</span>
+            <input type="text" id="register-username" placeholder="johndoe88" required minlength="3" maxlength="50" style="padding-left: 28px;">
+          </div>
+        </div>
+        <div class="mb-3 input-group-custom">
+          <label class="form-label-custom">EMAIL ADDRESS</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope input-icon"></i>
+            <input type="email" id="register-email" placeholder="john@company.com">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6 mb-3 input-group-custom">
+            <label class="form-label-custom">PASSWORD</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="register-password" placeholder="••••" required minlength="4">
+            </div>
+          </div>
+          <div class="col-6 mb-3 input-group-custom">
+            <label class="form-label-custom">CONFIRM</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-shield-halved input-icon"></i>
+              <input type="password" id="register-confirm" placeholder="••••" required minlength="4">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="agree-terms" required>
+          <label class="form-check-label text-muted small" for="agree-terms">
+            I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>.
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary-custom w-100">Register <i class="fa-solid fa-arrow-right ms-1"></i></button>
+      </form>
+
+      <div class="auth-footer mt-4">
+        <span class="text-muted">Already have an account?</span> <a href="#" id="goto-login">Login</a>
+      </div>
+
+      <div class="auth-extra-badges d-flex justify-content-center gap-4 mt-3">
+        <span class="small text-muted"><i class="fa-solid fa-shield-halved me-1 text-secondary-custom"></i> Secure Encryption</span>
+        <span class="small text-muted"><i class="fa-solid fa-bolt me-1 text-secondary-custom"></i> Instant Delivery</span>
+      </div>
+    </div>
+
+    <!-- System Status Bottom Badge -->
+    <div class="system-status-badge">
+      <span class="status-dot"></span> System Status: Operational
+    </div>
+  </div>
+
+
+  <!-- ============================ MAIN LAYOUT CONTAINER (After Login) ============================ -->
+  <div id="main-layout" class="main-container d-none">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="main-sidebar d-flex flex-column">
+      <!-- User Profile Header -->
+      <div class="profile-header d-flex align-items-center">
+        <div class="avatar-container position-relative">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Avatar" id="user-avatar-img">
+          <span class="online-indicator"></span>
+        </div>
+        <div class="profile-details ms-3">
+          <h6 class="mb-0" id="user-display-name">Alex Johnson</h6>
+          <span class="status-text text-muted">Available</span>
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <div class="px-3 mb-3">
+        <button class="btn btn-action w-100" id="sidebar-action-btn">
+          <i class="fa-solid fa-plus me-2"></i> New Message
+        </button>
+      </div>
+
+      <!-- Navigation List -->
+      <div class="sidebar-nav flex-grow-1">
+        <div class="nav-section-title px-3 mb-2">ROOMS</div>
+        <ul class="nav flex-column mb-3" id="sidebar-rooms-list">
+          <!-- Dynamically populated room links -->
+        </ul>
+
+        <!-- Admin Navigation Section (Visible only to ADMIN) -->
+        <div id="admin-nav-section" class="d-none">
+          <div class="nav-section-title px-3 mb-2 text-danger">ADMINISTRATION</div>
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <a href="#" class="nav-link admin-nav-link" id="btn-open-admin">
+                <i class="fa-solid fa-screwdriver-wrench me-3"></i> Admin Panel
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Nav Settings & Logout -->
+      <div class="sidebar-footer mt-auto d-flex justify-content-center px-3 py-3 border-top w-100">
+        <a href="#" class="footer-action text-danger" id="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i> Logout</a>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT CONTAINER -->
+    <div class="content-wrapper flex-grow-1 d-flex flex-column">
+      
+      <!-- SUB-SCREEN A: EXPLORE COMMUNITIES (No room selected) -->
+      <section id="explore-screen" class="explore-container d-flex flex-column h-100">
+        <!-- Explore Top Header -->
+        <header class="content-header d-flex justify-content-between align-items-center px-4 py-3">
+          <h5 class="mb-0 fw-semibold text-secondary-custom">Select a Room</h5>
+          <div class="header-actions d-flex align-items-center gap-3">
+            <div class="search-bar-wrapper">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="room-search-input" placeholder="Search rooms...">
+            </div>
+          </div>
+        </header>
+
+        <!-- Explore Channels Main Area -->
+        <main class="explore-main flex-grow-1 p-4 overflow-y-auto">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <span class="text-uppercase text-primary fw-semibold small tracking-wider">AVAILABLE CHANNELS</span>
+              <h2 class="fw-bold mt-1 mb-0">Explore Communities</h2>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="stat-pill"><span id="total-online-users">12</span> Online</span>
+              <span class="stat-pill"><span id="total-rooms-count">3</span> Active Rooms</span>
+            </div>
+          </div>
+
+          <!-- Rooms Grid -->
+          <div class="row g-4" id="explore-rooms-grid">
+            <!-- Dynamic Room Cards -->
+          </div>
+        </main>
+      </section>
+
+      <!-- SUB-SCREEN B: ACTIVE CHAT ROOM (Room selected) -->
+      <section id="chat-screen" class="chat-container d-flex flex-column h-100 d-none">
+        <!-- Chat Room Top Header -->
+        <header class="content-header d-flex justify-content-between align-items-center px-4 py-3">
+          <div class="d-flex align-items-center">
+            <h4 class="mb-0 fw-bold me-3" id="chat-room-name">General</h4>
+            <span class="status-pill-online" id="chat-room-online-pill">0 online</span>
+          </div>
+          <div class="header-actions d-flex align-items-center gap-3">
+            <button class="icon-btn" id="btn-show-members" title="Room Members"><i class="fa-solid fa-users"></i></button>
+            <button class="icon-btn" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <div class="vertical-divider mx-2"></div>
+            <button class="btn btn-leave" id="leave-room-btn">Leave</button>
+          </div>
+        </header>
+
+        <!-- Chat Room Main Split Area -->
+        <div class="chat-main-split d-flex flex-grow-1 overflow-hidden">
+          
+          <!-- Message Area -->
+          <main class="chat-messages-wrapper flex-grow-1 d-flex flex-column">
+            <!-- Scrollable Messages Container -->
+            <div id="messages-container" class="messages-container flex-grow-1 p-4">
+              <!-- Dynamically populated messages -->
+            </div>
+
+            <!-- Input Bar -->
+            <footer class="chat-input-footer p-3 border-top">
+              <form id="send-message-form" class="d-flex align-items-center gap-2">
+                <button type="button" class="icon-btn-input"><i class="fa-solid fa-plus"></i></button>
+                <button type="button" class="icon-btn-input"><i class="fa-regular fa-face-smile"></i></button>
+                <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off" required class="flex-grow-1">
+                <button type="submit" class="btn btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+              </form>
+            </footer>
+          </main>
+
+          <!-- Right Sidebar (Visible on demand) -->
+          <aside class="chat-members-sidebar d-none" id="members-sidebar">
+            <div class="sidebar-header p-3 border-bottom d-flex justify-content-between align-items-center">
+              <h6 class="mb-0 fw-semibold">Online Users</h6>
+              <button class="btn-close btn-close-sm" id="btn-close-members"></button>
+            </div>
+            <ul id="online-users-list" class="list-unstyled p-3">
+              <!-- Dynamically populated online users -->
+            </ul>
+          </aside>
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+
+  <!-- ============================ MODALS & POPUPS ============================ -->
+
+  <!-- Modal 1: Create New Room -->
+  <div class="modal fade" id="createRoomModal" tabindex="-1" aria-labelledby="createRoomModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content custom-modal">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="createRoomModalLabel">Create New Room</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="create-room-form">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="new-room-name" class="form-label small fw-semibold text-muted">ROOM NAME</label>
+              <input type="text" class="form-control custom-form-control" id="new-room-name" placeholder="e.g. Design-Sync" required maxlength="100">
+            </div>
+            <div class="mb-3">
+              <label for="new-room-desc" class="form-label small fw-semibold text-muted">DESCRIPTION</label>
+              <textarea class="form-control custom-form-control" id="new-room-desc" rows="3" placeholder="What is this channel about?" maxlength="255"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-secondary-custom" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-primary-custom px-4">Create Room</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal 2: Admin Panel (Manage Users and Rooms) -->
+  <div class="modal fade" id="adminPanelModal" tabindex="-1" aria-labelledby="adminPanelModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content custom-modal">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold text-primary" id="adminPanelModalLabel">
+            <i class="fa-solid fa-screwdriver-wrench me-2"></i> Administrative Management Control Panel
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="d-flex h-100" style="min-height: 500px;">
+            <!-- Left Admin Navigation Tabs -->
+            <div class="border-end bg-light p-3" style="width: 220px;">
+              <ul class="nav nav-pills flex-column gap-2" id="adminTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active w-100 text-start" id="manage-users-tab" data-bs-toggle="pill" data-bs-target="#admin-users-pane" type="button" role="tab"><i class="fa-solid fa-users me-2"></i> Manage Users</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link w-100 text-start" id="manage-rooms-tab" data-bs-toggle="pill" data-bs-target="#admin-rooms-pane" type="button" role="tab"><i class="fa-solid fa-comments me-2"></i> Manage Rooms</button>
+                </li>
+              </ul>
+            </div>
+            <!-- Right Admin Panes Content -->
+            <div class="tab-content flex-grow-1 p-4 overflow-y-auto" style="max-height: 550px;">
+              <!-- Users Pane -->
+              <div class="tab-pane fade show active" id="admin-users-pane" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="fw-bold mb-0">Registered User Accounts</h6>
+                  <span class="badge bg-secondary-custom" id="admin-total-users-badge">0 Users</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle admin-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Created At</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-users-tbody">
+                      <!-- Dynamically filled -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <!-- Rooms Pane -->
+              <div class="tab-pane fade" id="admin-rooms-pane" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h6 class="fw-bold mb-0">Chat Channels</h6>
+                  <span class="badge bg-secondary-custom" id="admin-total-rooms-badge">0 Rooms</span>
+                </div>
+                <div class="table-responsive">
+                  <table class="table table-hover align-middle admin-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Room Name</th>
+                        <th>Description</th>
+                        <th>Created By</th>
+                        <th>Active</th>
+                        <th class="text-end">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-rooms-tbody">
+                      <!-- Dynamically filled -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-top">
+          <button type="button" class="btn btn-secondary-custom" data-bs-dismiss="modal">Close Control Panel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal 3: Admin Edit User -->
+  <div class="modal fade" id="adminEditUserModal" tabindex="-1" aria-labelledby="adminEditUserModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content custom-modal shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="adminEditUserModalLabel">Modify User Account</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="admin-edit-user-form">
+          <input type="hidden" id="edit-user-id">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="edit-user-username" class="form-label small fw-semibold text-muted">USERNAME</label>
+              <input type="text" class="form-control custom-form-control" id="edit-user-username" required>
+            </div>
+            <div class="mb-3">
+              <label for="edit-user-role" class="form-label small fw-semibold text-muted">ACCOUNT ROLE</label>
+              <select class="form-select custom-form-control" id="edit-user-role" required>
+                <option value="USER">Standard User (USER)</option>
+                <option value="ADMIN">Administrator (ADMIN)</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="edit-user-password" class="form-label small fw-semibold text-muted">RESET PASSWORD (Leave blank to keep current)</label>
+              <input type="password" class="form-control custom-form-control" id="edit-user-password" placeholder="New Password">
+            </div>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-secondary-custom" id="btn-cancel-edit-user">Back</button>
+            <button type="submit" class="btn btn-primary-custom px-4">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal 4: Admin Edit Room -->
+  <div class="modal fade" id="adminEditRoomModal" tabindex="-1" aria-labelledby="adminEditRoomModalLabel" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content custom-modal shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="adminEditRoomModalLabel">Modify Room Properties</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="admin-edit-room-form">
+          <input type="hidden" id="edit-room-id">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="edit-room-name" class="form-label small fw-semibold text-muted">ROOM NAME</label>
+              <input type="text" class="form-control custom-form-control" id="edit-room-name" required>
+            </div>
+            <div class="mb-3">
+              <label for="edit-room-desc" class="form-label small fw-semibold text-muted">DESCRIPTION</label>
+              <textarea class="form-control custom-form-control" id="edit-room-desc" rows="3"></textarea>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="edit-room-active">
+              <label class="form-check-label small fw-semibold text-muted" for="edit-room-active">Room is active and visible</label>
+            </div>
+          </div>
+          <div class="modal-footer border-0 pt-0">
+            <button type="button" class="btn btn-secondary-custom" id="btn-cancel-edit-room">Back</button>
+            <button type="submit" class="btn btn-primary-custom px-4">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SockJS, Stomp, Bootstrap, JS Files -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sockjs-client/1.6.1/sockjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/stomp.js/2.3.3/stomp.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

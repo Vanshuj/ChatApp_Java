@@ -1,0 +1,61 @@
+{
+  "users": {
+    "admin": {
+      "username": "admin",
+      "password": "admin123",
+      "role": "ADMIN",
+      "blocked": false
+    },
+    "john": {
+      "username": "john",
+      "password": "pass123",
+      "role": "USER",
+      "blocked": false
+    },
+    "testuser": {
+      "username": "testuser",
+      "password": "1234",
+      "role": "USER",
+      "blocked": false
+    }
+  },
+  "rooms": {
+    "Random": {
+      "name": "Random",
+      "members": [
+        "admin",
+        "john"
+      ],
+      "messages": [
+        {
+          "sender": "john",
+          "content": "hi",
+          "room": "Random",
+          "timestamp": "2026-06-23T21:37:27.6660384"
+        }
+      ]
+    },
+    "General": {
+      "name": "General",
+      "members": [
+        "admin",
+        "john"
+      ],
+      "messages": [
+        {
+          "sender": "admin",
+          "content": "Welcome to General!",
+          "room": "General",
+          "timestamp": "2026-06-20T12:30:00"
+        }
+      ]
+    },
+    "Tech-Talk": {
+      "name": "Tech-Talk",
+      "members": [
+        "admin"
+      ],
+      "messages": []
+    }
+  }
+}

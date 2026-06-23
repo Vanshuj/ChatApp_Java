@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<StackPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.javachat.client.controller.LoginController"
+           styleClass="root-pane">
+
+    <VBox alignment="CENTER" spacing="10" maxWidth="360" styleClass="auth-card">
+        <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+        <Label text="☕ Java Chat" styleClass="app-title"/>
+        <Label text="Real-time messaging, self-hosted" styleClass="app-subtitle"/>
+
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Login">
+                <VBox spacing="10">
+                    <padding><Insets top="15" right="5" bottom="5" left="5"/></padding>
+                    <Label text="Username:"/>
+                    <TextField fx:id="loginUsernameField" promptText="Enter username"/>
+                    <Label text="Password:"/>
+                    <PasswordField fx:id="loginPasswordField" promptText="Enter password"/>
+                    <Label fx:id="loginErrorLabel" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
+                    <Button text="🔑 LOGIN" onAction="#handleLogin" styleClass="primary-button" maxWidth="Infinity"/>
+                    <Label text="Test account: testuser / password" styleClass="hint-label"/>
+                </VBox>
+            </Tab>
+            <Tab text="Register">
+                <VBox spacing="10">
+                    <padding><Insets top="15" right="5" bottom="5" left="5"/></padding>
+                    <Label text="Username:"/>
+                    <TextField fx:id="registerUsernameField" promptText="Choose a username"/>
+                    <Label text="Password:"/>
+                    <PasswordField fx:id="registerPasswordField" promptText="Choose a password"/>
+                    <Label text="Confirm Password:"/>
+                    <PasswordField fx:id="registerConfirmField" promptText="Re-enter password"/>
+                    <Label fx:id="registerErrorLabel" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
+                    <Button text="📝 REGISTER" onAction="#handleRegister" styleClass="primary-button" maxWidth="Infinity"/>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </VBox>
+</StackPane>

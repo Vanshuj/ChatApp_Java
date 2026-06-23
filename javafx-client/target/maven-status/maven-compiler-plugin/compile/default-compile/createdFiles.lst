@@ -1,0 +1,16 @@
+com\javachat\client\service\ChatWebSocketService.class
+com\javachat\client\model\ChatMessageEvent.class
+com\javachat\client\model\RoomInfo.class
+com\javachat\client\SessionContext.class
+com\javachat\client\service\ChatWebSocketService$ChatSendPayload.class
+com\javachat\client\service\ApiService.class
+com\javachat\client\controller\ChatController.class
+com\javachat\client\model\HistoryEvent.class
+com\javachat\client\controller\LoginController.class
+com\javachat\client\service\ChatWebSocketService$1.class
+com\javachat\client\ChatClientApp.class
+com\javachat\client\service\ChatWebSocketService$JoinPayload.class
+com\javachat\client\controller\RoomListController$RoomCell.class
+com\javachat\client\controller\RoomListController.class
+com\javachat\client\model\AuthResponse.class
+com\javachat\client\model\OnlineUsersEvent.class

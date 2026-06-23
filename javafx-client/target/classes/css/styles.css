@@ -1,0 +1,176 @@
+/* ===== Java Chat - JavaFX Desktop Client Styles ===== */
+/* Color palette per Document 4: UI/UX Brief */
+
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-primary-blue: #4A90D9;
+    -fx-secondary-blue: #2C3E50;
+    -fx-bg-light: #F5F7FA;
+    -fx-success-green: #27AE60;
+    -fx-danger-red: #E74C3C;
+    -fx-text-secondary: #7F8C8D;
+}
+
+.root-pane {
+    -fx-background-color: #F5F7FA;
+}
+
+/* ===== Screen 1: Login/Register ===== */
+.auth-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 18, 0, 0, 4);
+}
+
+.app-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+.app-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #7F8C8D;
+}
+
+.hint-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #7F8C8D;
+}
+
+.error-label {
+    -fx-text-fill: #E74C3C;
+    -fx-font-size: 12px;
+}
+
+/* ===== Buttons ===== */
+.primary-button {
+    -fx-background-color: #4A90D9;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: #3a7bc0;
+}
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-border-color: white;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: rgba(255,255,255,0.15);
+}
+
+/* ===== Top bar (Room List & Chat) ===== */
+.top-bar {
+    -fx-background-color: #2C3E50;
+}
+
+.top-bar-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.top-bar-text {
+    -fx-text-fill: white;
+}
+
+.online-badge {
+    -fx-background-color: #27AE60;
+    -fx-text-fill: white;
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 12;
+    -fx-font-size: 11px;
+}
+
+/* ===== Screen 2: Room List ===== */
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+.room-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e1e5ea;
+    -fx-border-radius: 8;
+}
+
+.room-card-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+.room-card-desc {
+    -fx-text-fill: #7F8C8D;
+    -fx-font-size: 11px;
+}
+
+.room-card-counts {
+    -fx-text-fill: #4A90D9;
+    -fx-font-size: 11px;
+}
+
+.create-room-bar {
+    -fx-background-color: white;
+    -fx-border-color: #e1e5ea transparent transparent transparent;
+}
+
+/* ===== Screen 3: Chat Room ===== */
+.sidebar {
+    -fx-background-color: white;
+    -fx-border-color: transparent #e1e5ea transparent transparent;
+}
+
+.sidebar-title {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7F8C8D;
+}
+
+.chat-main {
+    -fx-background-color: #F5F7FA;
+}
+
+.messages-scroll {
+    -fx-background-color: transparent;
+}
+
+.chat-bubble-sent {
+    -fx-background-color: #4A90D9;
+    -fx-text-fill: white;
+    -fx-background-radius: 16 16 4 16;
+}
+
+.chat-bubble-received {
+    -fx-background-color: #E8E8E8;
+    -fx-text-fill: #2C3E50;
+    -fx-background-radius: 16 16 16 4;
+}
+
+.message-meta {
+    -fx-font-size: 10px;
+    -fx-text-fill: #7F8C8D;
+}
+
+.system-message {
+    -fx-font-style: italic;
+    -fx-text-fill: #7F8C8D;
+    -fx-font-size: 11px;
+}
+
+.message-input-bar {
+    -fx-background-color: white;
+    -fx-border-color: #e1e5ea transparent transparent transparent;
+}

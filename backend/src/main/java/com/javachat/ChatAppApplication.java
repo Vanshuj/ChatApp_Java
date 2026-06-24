@@ -41,8 +41,22 @@ public class ChatAppApplication {
             System.out.println("Press Enter to stop the server...");
             System.out.println("==================================================");
 
-            // Keep the main thread alive waiting for input
-            new BufferedReader(new InputStreamReader(System.in)).readLine();
+            // Keep the main thread alive. Wait for input if interactive console is available.
+            // If running headless (like on Render/Docker), use a sleep loop to keep the process running.
+            if (System.console() != null) {
+                System.out.println("Press Enter to stop the server...");
+                new BufferedReader(new InputStreamReader(System.in)).readLine();
+            } else {
+                System.out.println("Running in non-interactive environment. Press Ctrl+C to stop.");
+                while (!Thread.currentThread().isInterrupted()) {
+                    try {
+                        Thread.sleep(10000);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                        break;
+                    }
+                }
+            }
         } catch (Exception e) {
             e.printStackTrace();
         } finally {

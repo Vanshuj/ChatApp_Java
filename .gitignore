@@ -1,0 +1,25 @@
+# --- Build outputs ---
+**/target/
+**/*.class
+**/*.jar
+**/*.war
+**/*.ear
+
+# --- IDEs and Editors ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+.factorypath
+.vscode/
+
+# --- System Files ---
+Thumbs.db
+db.properties
+.DS_Store
+
+# --- Local Databases / Data (if applicable) ---
+chatdb.json.bak

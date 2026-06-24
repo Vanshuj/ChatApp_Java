@@ -1,7 +1,0 @@
-com\javachat\websocket\ChatWebSocket.class
-com\javachat\ChatAppApplication.class
-com\javachat\model\Room.class
-com\javachat\repository\JsonStorageManager.class
-com\javachat\model\User.class
-com\javachat\repository\JsonStorageManager$ChatDatabase.class
-com\javachat\model\Message.class
